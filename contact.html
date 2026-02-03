@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Обратная связь - Loft Мебель</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Фон для всех страниц */
+        @import url('https://fonts.googleapis.com/css2?family=Bahnschrift&display=swap');
+
+        body {
+            font-family: 'Bahnschrift', sans-serif !important;
+        }
+        
+        body {
+            background-image: url('обои фон.jpg'); /* Ваше фоновое изображение */
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat; 
+        }
+        
+        /* Градиентная навигационная панель */
+        .navbar-gradient {
+            background: linear-gradient(90deg, 
+                #f8f9fa 0%, 
+                #e9ecef 25%, 
+                #adb5bd 50%, 
+                #6c757d 75%, 
+                #f8f9fa 100%);
+            border-bottom: 1px solid #dee2e6;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        /* Для изображений товаров с эффектом смены */
+        .product-image {
+            position: relative;
+            overflow: hidden;
+            height: 200px;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: opacity 0.3s ease;
+        }
+
+        /* Основное изображение */
+        .product-image .main-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 1;
+        }
+
+        /* Изображение при наведении */
+        .product-image .hover-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+        }
+
+        /* Эффект при наведении */
+        .product-card:hover .product-image .main-img {
+            opacity: 0;
+        }
+
+        .product-card:hover .product-image .hover-img {
+            opacity: 1;
+        }
+        
+        /* Стили из главной страницы */
+        :root {
+            --primary-color: #f8f9fa;
+            --secondary-color: #e9ecef;
+            --accent-color: #212529;
+            --text-color: #343a40;
+            --border-color: #dee2e6;
+        }
+        
+        body {
+            background-color: var(--primary-color);
+            color: var(--text-color);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+        }
+        
+        .header {
+            text-align: center;
+            padding: 40px 0 20px;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--accent-color);
+        }
+        
+        .header p {
+            font-size: 1.1rem;
+            color: var(--text-color);
+            margin-bottom: 5px;
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--accent-color) !important;
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 5px 15px;
+            border-radius: 4px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .nav-link {
+            color: var(--text-color) !important;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-link:hover {
+            color: white !important;
+            background-color: rgba(33, 37, 41, 0.1);
+            border-radius: 4px;
+        }
+        
+        .nav-link.active {
+            color: white !important;
+            background-color: rgba(33, 37, 41, 0.2);
+            border-radius: 4px;
+        }
+        
+        .footer {
+            background-color: var(--accent-color);
+            color: white;
+            padding: 40px 0;
+            margin-top: 50px;
+        }
+        
+        .footer h5 {
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .footer a {
+            color: #adb5bd;
+            text-decoration: none;
+        }
+        
+        .footer a:hover {
+            color: white;
+        }
+        
+        .contact-form {
+            border: 2px solid #dee2e6;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .contact-form::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(to bottom, #ff6b6b, #4ecdc4);
+        }
+
+        .contact-form h3 {
+            color: #343a40;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .contact-form h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, #ff6b6b, #4ecdc4);
+        }
+        
+        .form-control {
+            border: 1px solid var(--border-color);
+            border-radius: 0;
+            padding: 10px 15px;
+            margin-bottom: 20px;
+        }
+        
+        .form-control:focus {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 0.2rem rgba(33, 37, 41, 0.25);
+        }
+        
+        .btn-submit {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: white;
+            padding: 10px 30px;
+            text-decoration: none;
+            border: none;
+            border-radius: 0;
+            font-weight: 500;
+            transition: background-color 0.3s;
+            width: 100%;
+        }
+        
+        .btn-submit:hover {
+            background-color: #495057;
+            color: white;
+        }
+        
+        .contact-info {
+            background-color: white;
+            padding: 30px;
+            border: 1px solid var(--border-color);
+            margin: 30px 0;
+        }
+        
+        .contact-item {
+            margin-bottom: 20px;
+        }
+        
+        .contact-icon {
+            font-size: 1.5rem;
+            color: var(--accent-color);
+            margin-right: 15px;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .navbar-gradient {
+                background: linear-gradient(90deg, 
+                    #f8f9fa 0%, 
+                    #e9ecef 33%, 
+                    #adb5bd 66%, 
+                    #f8f9fa 100%);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Навигация с градиентом -->
+    <nav class="navbar navbar-expand-lg navbar-gradient sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html" style="font-family: 'Bahnschrift', sans-serif;">
+                <span style="color: #343a40; font-weight: 800;">LOFT</span>
+                <span style="color: #6c757d; font-weight: 600;">МЕБЕЛЬ</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Главная</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="catalog.html">Каталог</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="contact.html">Обратная связь</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Обратная связь -->
+    <div class="hero-gradient">
+        <div class="container">
+            <div class="row mb-4">
+                <div class="col-md-12">
+                    <div class="contact-image" style="position: relative; height: 200px; overflow: hidden; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.2);">
+                        <img src="лофт.png" alt="Наш магазин" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                </div>
+            </div>
+            <h1 class="text-center display-4 fw-bold">ОБРАТНАЯ СВЯЗЬ</h1>
+            <p class="text-center lead">Свяжитесь с нами для консультации или заказа</p>
+            <div class="text-center">
+                <span class="badge bg-dark fs-6">Консультация бесплатно</span>
+                <span class="badge bg-secondary fs-6 mx-2">Ответ в течение 24 часов</span>
+                <span class="badge bg-dark fs-6">Выезд дизайнера</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="decorative-line"></div>
+
+        <div class="container">
+            <div class="row">
+                <div class="col-md-8">
+                    <div class="contact-form">
+                        <h3 class="mb-4">Отправить сообщение</h3>
+                        <form>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <input type="text" class="form-control" placeholder="Ваше имя" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <input type="email" class="form-control" placeholder="Email" required>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <input type="tel" class="form-control" placeholder="Телефон" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <input type="text" class="form-control" placeholder="Тема">
+                                </div>
+                            </div>
+                            <textarea class="form-control" rows="5" placeholder="Ваше сообщение" required></textarea>
+                            <button type="submit" class="btn-submit">Отправить сообщение</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="contact-info">
+                        <h3 class="mb-4">Контактная информация</h3>
+                        <div class="contact-item d-flex">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h5>Адрес</h5>
+                                <p>г. Томск, Соляная площадь, 2</p>
+                            </div>
+                        </div>
+                        <div class="contact-item d-flex">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <h5>Телефон</h5>
+                                <p>+7 (800)-555-35-35</p>
+                            </div>
+                        </div>
+                        <div class="contact-item d-flex">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h5>Email</h5>
+                                <p>info@loftmebel.ru</p>
+                            </div>
+                        </div>
+                        <div class="contact-item d-flex">
+                            <div class="contact-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div>
+                                <h5>Часы работы</h5>
+                                <p>Пн-Пт: 10:00 - 20:00</p>
+                                <p>Сб-Вс: 11:00 - 18:00</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Футер -->
+        <footer class="footer">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-4">
+                        <h5>Loft Мебель</h5>
+                        <p>Производство стильной мебели для дома и офиса в стиле лофт.</p>
+                    </div>
+                    <div class="col-md-4">
+                       <h5>Контакты</h5>
+                        <p><i class="fas fa-map-marker-alt me-2"></i> г. Томск, Соляная площадь, 2</p>
+                        <p><i class="fas fa-phone me-2"></i> +7 (800)-555-35-35</p>
+                        <p><i class="fas fa-envelope me-2"></i> info@loftmebel.ru</p>
+                    </div>
+                    <div class="col-md-4">
+                        <h5>Часы работы</h5>
+                        <p>Пн-Пт: 10:00 - 20:00</p>
+                        <p>Сб-Вс: 11:00 - 18:00</p>
+                        <div class="mt-3">
+                            <a href="#" class="me-3"><i class="fab fa-vk fa-lg"></i></a>
+                            <a href="#" class="me-3"><i class="fab fa-instagram fa-lg"></i></a>
+                            <a href="#"><i class="fab fa-telegram fa-lg"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <hr>
+                <div class="text-center">
+                    <p>&copy; 2026 Loft Мебель. Все права защищены.</p>
+                </div>
+            </div>
+        </footer>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    </div>
+</body>
+</html>
